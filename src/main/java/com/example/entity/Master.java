@@ -39,7 +39,6 @@ public class Master
 
     private String name;
 
-    /// Опыт в годах
     private Integer experience;
 
 

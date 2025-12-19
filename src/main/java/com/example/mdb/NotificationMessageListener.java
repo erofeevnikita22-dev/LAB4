@@ -21,7 +21,7 @@ public class NotificationMessageListener
     {
         if (!"UPDATE".equals(message.getChangeType()))
         {
-            return;  // Только UPDATE
+            return;
         }
         boolean send = false;
         if ("Master".equals(message.getEntityClass()))
@@ -53,14 +53,13 @@ public class NotificationMessageListener
 
     private int extractExperience(String changes)
     {
-        // Парсинг примера: "Old experience: 5, New experience: 15"
         String newExpStr = changes.split("New experience: ")[1].split(";")[0];
         return Integer.parseInt(newExpStr);
     }
 
     private int extractDuration(String changes)
     {
-        // Аналогично для duration
+
         String newDurStr = changes.split("New duration: ")[1].split(";")[0];
         return Integer.parseInt(newDurStr);
     }
@@ -68,7 +67,7 @@ public class NotificationMessageListener
     private void sendEmail(ChangeMessage message)
     {
         SimpleMailMessage email = new SimpleMailMessage();
-        email.setTo("admin@example.com");  // Укажите реальные адреса
+        email.setTo("admin@example.com");
         email.setSubject("Изменение в системе");
         email.setText("Изменение: " + message.getChangeType() + " в " + message.getEntityClass() +
                 " ID: " + message.getEntityId() + ". Детали: " + message.getChanges());

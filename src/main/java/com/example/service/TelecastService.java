@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import jakarta.jms.Topic;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class TelecastService
@@ -21,6 +22,14 @@ public class TelecastService
         this.repository = repository;
         this.jmsTemplate = jmsTemplate;
         this.changesTopic = changesTopic;
+    }
+
+    public List<Telecast> findAll() {
+        return repository.findAll();
+    }
+
+    public Telecast findById(Long id) {
+        return repository.findById(id).orElseThrow(() -> new RuntimeException("Telecast not found"));
     }
 
     public Telecast create(Telecast telecast)

@@ -21,7 +21,7 @@ public class LoggingMessageListener
     {
         if (message == null || message.getChangeType() == null)
         {
-            return;  // Игнор некорректных сообщений
+            return;
         }
 
         LogEntry log = new LogEntry();
@@ -30,7 +30,7 @@ public class LoggingMessageListener
         log.setEntityId(message.getEntityId());
         log.setChanges(message.getChanges());
 
-        // Извлекаем timestamp из changes (примерно)
+
         String[] parts = message.getChanges().split(" at ");
         log.setChanges(parts[0]);
         log.setTimestamp(parts.length > 1 ? parts[1] : "");

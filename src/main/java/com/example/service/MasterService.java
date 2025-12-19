@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import jakarta.jms.Topic;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class MasterService
@@ -40,6 +41,14 @@ public class MasterService
         Master saved = repository.save(existing);
         sendChangeMessage("UPDATE", id, changes);
         return saved;
+    }
+
+    public List<Master> findAll() {
+        return repository.findAll();
+    }
+
+    public Master findById(Long id) {
+        return repository.findById(id).orElseThrow(() -> new RuntimeException("Master not found"));
     }
 
     public void delete(Long id)
